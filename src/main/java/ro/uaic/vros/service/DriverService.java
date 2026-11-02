@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 import ro.uaic.vros.model.Driver;
 import ro.uaic.vros.repository.DriverRepository;
 
+/** LAB4: Encapsulates driver creation and lookups behind a service. */
 @Service
 @Transactional(readOnly = true)
 public class DriverService {
@@ -16,6 +17,7 @@ public class DriverService {
     public Optional<Driver> findByEmail(String email) { return repository.findByEmailIgnoreCase(email); }
     public Driver require(Long id) { return repository.findById(id)
             .orElseThrow(() -> new IllegalArgumentException("Unknown driver: " + id)); }
+    // LAB4: This method writes a new Driver row within a transaction.
     @Transactional
     public Driver create(String name, String email, String phone) {
         return repository.save(new Driver(name, email, phone));

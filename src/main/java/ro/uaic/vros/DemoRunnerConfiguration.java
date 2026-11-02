@@ -13,6 +13,16 @@ import ro.uaic.vros.service.*;
 @Configuration
 public class DemoRunnerConfiguration {
     @Bean
+    // LAB4: Opt-in startup test: create/find sample rows, exercise services and print counts.
+    // ========================================================================
+    // LAB 04 | COMPULSORY | Test persistence with CommandLineRunner
+    // STATEMENT: Use a CommandLineRunner to test repository operations.
+    // IMPLEMENTATION: Spring creates this runner only with vros.demo.enabled=true.
+    // After startup it finds or inserts sample depot, driver, customer, vehicle
+    // and delivery data, then queries the services and prints entity counts.
+    // Existing-record lookups avoid duplicating the demo on repeated runs.
+    // QUIZ: When does CommandLineRunner execute relative to Spring startup?
+    // ========================================================================
     @ConditionalOnProperty(name = "vros.demo.enabled", havingValue = "true")
     CommandLineRunner demo(DepotService depots, DriverService drivers,
                            CustomerService customers, VehicleService vehicles,

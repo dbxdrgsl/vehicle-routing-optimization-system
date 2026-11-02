@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.util.HashSet;
 import java.util.Set;
 
+/** LAB4: Customer rows are mapped to the customers table; contact fields come from ContactPerson. */
 @Entity
 @Table(name = "customers")
 public class Customer extends ContactPerson {
@@ -11,6 +12,7 @@ public class Customer extends ContactPerson {
     private String address;
     @Column(nullable = false, length = 64)
     private String coordinates;
+    // LAB4: Inverse side of Delivery.customer; 'mappedBy' prevents an extra join table.
     @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY)
     private Set<Delivery> deliveries = new HashSet<>();
 

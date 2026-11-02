@@ -64,3 +64,7 @@ The `schema.sql` script is idempotent and PostgreSQL-specific. The application u
 Run the enabled demo and look for `VROS DEMO OK`. Run it twice to verify no duplicate demo customers, vehicles, or deliveries. Verify a second vehicle cannot refer to an assigned driver (service validation + unique database FK), invalid capacity/quantity is rejected, and unknown vehicle availability updates fail.
 
 The project deliberately does not expose REST endpoints yet: Lab 4 only requests persistence, query methods, services, and a startup test.
+
+## Requirement-to-code walkthrough
+
+See [LAB4_REQUIREMENTS_CODE_MAP.md](LAB4_REQUIREMENTS_CODE_MAP.md) for all 13 statement bullets, 46 exact code snippets with file/line locations, explanations, tests, and Advanced gaps.

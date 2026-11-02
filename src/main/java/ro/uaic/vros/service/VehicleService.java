@@ -9,6 +9,7 @@ import ro.uaic.vros.model.Driver;
 import ro.uaic.vros.model.Vehicle;
 import ro.uaic.vros.repository.VehicleRepository;
 
+/** LAB4: Enforces vehicle rules and coordinates vehicle/depot/driver repositories. */
 @Service
 @Transactional(readOnly = true)
 public class VehicleService {
@@ -35,6 +36,7 @@ public class VehicleService {
         Depot depot = depots.require(depotId);
         Driver driver = null;
         if (driverId != null) {
+            // LAB4: Friendly early rejection; the UNIQUE database constraint is the final guarantee.
             if (repository.existsByDriverId(driverId)) {
                 throw new IllegalArgumentException("Driver already assigned to a vehicle: " + driverId);
             }
@@ -43,6 +45,7 @@ public class VehicleService {
         return repository.save(new Vehicle(name, capacity, depot, driver));
     }
     @Transactional
+    // LAB4: Bulk JPQL returns updated-row count; zero indicates a missing vehicle.
     public void setAvailability(Long vehicleId, boolean available) {
         if (repository.updateAvailability(vehicleId, available) != 1) {
             throw new IllegalArgumentException("Unknown vehicle: " + vehicleId);

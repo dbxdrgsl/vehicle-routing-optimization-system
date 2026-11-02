@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 import ro.uaic.vros.model.Delivery;
 import ro.uaic.vros.repository.DeliveryRepository;
 
+/** LAB4: Resolves customer FK and validates demand before persisting deliveries. */
 @Service
 @Transactional(readOnly = true)
 public class DeliveryService {
@@ -25,6 +26,7 @@ public class DeliveryService {
         if (minimumQuantity <= 0) throw new IllegalArgumentException("Minimum quantity must be positive");
         return repository.findDemandForCustomer(customerId, minimumQuantity);
     }
+    // LAB4: A write transaction spans customer validation and repository.save().
     @Transactional
     public Delivery create(Long customerId, int quantity, String notes) {
         if (quantity <= 0) throw new IllegalArgumentException("Quantity must be positive");

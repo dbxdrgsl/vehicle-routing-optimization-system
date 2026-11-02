@@ -12,6 +12,8 @@ import jakarta.persistence.MappedSuperclass;
  */
 @MappedSuperclass
 public abstract class ContactPerson {
+    // LAB4: Mapped-superclass fields are copied into both concrete entity mappings;
+    // there is no separate ContactPerson table or shared person identity.
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
